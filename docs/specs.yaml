@@ -1,0 +1,87 @@
+# LNA design specification
+#
+# Each target has a condition (min / max) and units.
+# status: fixed     -> given project requirement
+#         proposed  -> suggested value, confirm or edit before freezing
+#         tbd       -> to be decided
+
+project:
+  name: LLM-Assisted Design and Optimization of a Low-Noise Amplifier
+  version: 0.1          # bump when specs change; record version with every result
+  frozen: false         # set true before starting the manual design
+
+band:
+  f_start: 6.0e9        # Hz
+  f_stop: 8.4e9         # Hz
+  status: fixed
+
+system:
+  z0: 50                # ohm, source and load reference impedance
+  status: fixed
+
+targets:
+  gain_s21:
+    min: 20.0
+    units: dB
+    over: band
+    status: fixed
+
+  gain_flatness:
+    max: 2.0            # peak-to-peak variation of S21 across the band
+    units: dB
+    over: band
+    status: proposed
+
+  noise_figure:
+    max: 3.0
+    units: dB
+    over: band
+    status: fixed
+
+  input_match_s11:
+    max: -10.0
+    units: dB
+    over: band
+    status: proposed
+
+  output_match_s22:
+    max: -10.0
+    units: dB
+    over: band
+    status: proposed
+
+  reverse_isolation_s12:
+    max: -30.0
+    units: dB
+    over: band
+    status: proposed
+
+  stability_mu:
+    min: 1.0                                 # Unconditional stability factor
+    units: ""
+    over: {f_start: 0.1e9, f_stop: 30.0e9}   # check well outside the band
+    status: proposed
+
+  iip3:
+    min: -10.0
+    units: dBm
+    over: {f_center: 7.2e9, tone_spacing: 10.0e6}
+    status: proposed
+
+  p1db_input:
+    min: -20.0
+    units: dBm
+    over: {f_center: 7.2e9}
+    status: proposed
+
+  power_dc:
+    max: 20.0e-3
+    units: W
+    status: proposed
+
+constraints:
+  technology: IHP SG13G2
+  supply_voltage: tbd   # V
+  temperature: {nominal: 27, min: -40, max: 85}   # degC
+  corners: [tt]         # extend to [tt, ff, ss, fs, sf]
+  status: proposed
