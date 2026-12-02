@@ -1,68 +1,6 @@
 # LLM-Assisted Design and Optimization of a Low-Noise Amplifier Using Open-Source EDA Tools
 
-## To Do
-
-### Freeze the full specification
-
-  - tags: [phase0-setup, specs]
-  - priority: high
-  - workload: Easy
-  - defaultExpanded: true
-  - steps:
-      - [x] Gain S21 >= 20 dB across 6.0-8.4 GHz (define flatness, e.g. +/-1 dB)
-      - [x] NF < 3 dB across the band
-      - [x] Input match S11 < -10 dB
-      - [x] Output match S22 < -10 dB
-      - [x] Unconditional stability K > 1 (or mu > 1) from DC to well above band
-      - [ ] Linearity target (IIP3 and/or P1dB)
-      - [ ] Power budget and supply voltage
-      - [ ] Corners / temperature to verify against
-      - [ ] Write specs to docs/specs.yaml
-
-### Select technology and toolchain
-
-  - tags: [phase0-setup, tools]
-  - priority: high
-  - workload: Normal
-  - steps:
-      - [ ] Decide IC (PDK) vs discrete/board-level (S-parameter device models)
-      - [ ] Evaluate IHP SG13G2 (SiGe HBT, high fT) vs SKY130 / GF180 for 6-8.4 GHz NF
-      - [ ] Pick simulator: ngspice (and/or Xyce); schematic: xschem or Qucs-S
-      - [ ] Install PDK + tools (consider IIC-OSIC-TOOLS container)
-      - [ ] Record exact tool and PDK versions in docs/
-    ```md
-    Recommendation: IHP SG13G2 (open-source 130 nm SiGe BiCMOS). Its HBTs make NF < 3 dB and 20 dB gain at ~8 GHz realistic.
-    SKY130 MOSFETs have limited fT for this band; meeting the spec there is much harder.
-    ```
-
-### Build reusable testbenches and metric extraction
-
-  - tags: [phase0-setup, sim, scripts]
-  - priority: high
-  - workload: Hard
-  - steps:
-      - [ ] S-parameter testbench (S11, S21, S22, S12)
-      - [ ] Noise testbench (NF, NFmin)
-      - [ ] Stability (K / mu) calculation
-      - [ ] Linearity testbench (P1dB / IIP3)
-      - [ ] DC operating point / power report
-      - [ ] Python script: run sim -> parse -> metrics JSON + pass/fail vs specs
-      - [ ] Plotting script for standard figures
-    ```md
-    Shared by BOTH the manual and AI flows so the comparison is fair.
-    This script is also the "tool" the LLM will call in the optimization loop.
-    ```
-
-### Literature review
-
-  - tags: [phase0-setup, research]
-  - priority: medium
-  - workload: Normal
-  - steps:
-      - [ ] Wideband LNA topologies (inductive-degeneration cascode, resistive feedback, noise-cancelling, two-stage)
-      - [ ] Survey published LNAs in 6-8.4 GHz band (table of G, NF, S11, power, technology)
-      - [ ] LLM-for-analog/RF-design papers (LLM-in-the-loop sizing, agents)
-      - [ ] Classical sizing optimizers (Bayesian opt, GA) as baselines
+## ⚪ To Do
 
 ### Manual: hand calculations and topology choice
 
@@ -105,6 +43,36 @@
     ```md
     Once tagged, the manual design is not changed. All AI results are compared against this tag.
     ```
+
+### Build reusable testbenches and metric extraction
+
+  - tags: [sim, scripts, phase1-manual]
+  - priority: high
+  - workload: Hard
+  - defaultExpanded: false
+  - steps:
+      - [ ] S-parameter testbench (S11, S21, S22, S12)
+      - [ ] Noise testbench (NF, NFmin)
+      - [ ] Stability (K / mu) calculation
+      - [ ] Linearity testbench (P1dB / IIP3)
+      - [ ] DC operating point / power report
+      - [ ] Python script: run sim -> parse -> metrics JSON + pass/fail vs specs
+      - [ ] Plotting script for standard figures
+    ```md
+    Shared by BOTH the manual and AI flows so the comparison is fair.
+    This script is also the "tool" the LLM will call in the optimization loop.
+    ```
+
+### Layout and post-layout verification
+
+  - tags: [layout, stretch, phase1-manual]
+  - priority: medium
+  - workload: Extreme
+  - defaultExpanded: false
+  - steps:
+      - [ ] Layout of the better design in KLayout
+      - [ ] DRC / LVS
+      - [ ] Parasitic extraction and post-layout re-simulation
 
 ### AI: design the LLM-in-the-loop framework
 
@@ -158,9 +126,59 @@
       - [ ] Qualitative: where the LLM helped, where it failed
       - [ ] FoM comparison against literature
 
-## In Progress
+### Review the impact of LNA with HermesPy
 
-## Done
+  - priority: low
+  - workload: Hard
+  - defaultExpanded: false
+
+## 🔵 In Progress
+
+### Freeze the full specification
+
+  - tags: [phase0-setup, specs]
+  - priority: high
+  - workload: Easy
+  - defaultExpanded: true
+  - steps:
+      - [x] Gain S21 >= 20 dB across 6.0-8.4 GHz (define flatness, e.g. +/-1 dB)
+      - [x] NF < 3 dB across the band
+      - [x] Input match S11 < -10 dB
+      - [x] Output match S22 < -10 dB
+      - [x] Unconditional stability K > 1 (or mu > 1) from DC to well above band
+      - [ ] Linearity target (IIP3 and/or P1dB)
+      - [ ] Power budget and supply voltage
+      - [ ] Corners / temperature to verify against
+      - [ ] Write specs to docs/specs.yaml
+
+### Select technology and toolchain
+
+  - tags: [phase0-setup, tools]
+  - priority: high
+  - workload: Normal
+  - steps:
+      - [ ] Decide IC (PDK) vs discrete/board-level (S-parameter device models)
+      - [ ] Evaluate IHP SG13G2 (SiGe HBT, high fT) vs SKY130 / GF180 for 6-8.4 GHz NF
+      - [x] Pick simulator: ngspice (and/or Xyce); schematic: xschem or Qucs-S
+      - [x] Install PDK + tools (consider IIC-OSIC-TOOLS container)
+      - [ ] Record exact tool and PDK versions in docs/
+    ```md
+    Recommendation: IHP SG13G2 (open-source 130 nm SiGe BiCMOS). Its HBTs make NF < 3 dB and 20 dB gain at ~8 GHz realistic.
+    SKY130 MOSFETs have limited fT for this band; meeting the spec there is much harder.
+    ```
+
+### Literature review
+
+  - tags: [phase0-setup, research]
+  - priority: medium
+  - workload: Normal
+  - steps:
+      - [ ] Wideband LNA topologies (inductive-degeneration cascode, resistive feedback, noise-cancelling, two-stage)
+      - [ ] Survey published LNAs in 6-8.4 GHz band (table of G, NF, S11, power, technology)
+      - [ ] LLM-for-analog/RF-design papers (LLM-in-the-loop sizing, agents)
+      - [ ] Classical sizing optimizers (Bayesian opt, GA) as baselines
+
+## 🟢 Done
 
 ### Set up project folder structure
 
@@ -178,7 +196,7 @@
   - workload: Hard
   - defaultExpanded: false
 
-## Backlog
+## 🟡 Backlog
 
 ### Write final report
 
@@ -204,17 +222,4 @@
   - steps:
       - [ ] Slide deck
       - [ ] Live or recorded demo of the LLM optimization loop
-
-### Layout and post-layout verification (stretch)
-
-  - tags: [phase3-compare, layout, stretch]
-  - priority: low
-  - workload: Extreme
-  - steps:
-      - [ ] Layout of the better design in KLayout
-      - [ ] DRC / LVS
-      - [ ] Parasitic extraction and post-layout re-simulation
-    ```md
-    Optional. Only if time allows after the schematic-level comparison is complete.
-    ```
 
