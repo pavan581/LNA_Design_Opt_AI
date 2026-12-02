@@ -1,0 +1,152 @@
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\textbf{LLM-Assisted Design and Optimization of a
+Low-Noise Amplifier Using Open-Source EDA Tools}}
+\author{
+    Geetha Venkata Pavan Sai Ram Golakoti \\
+    \small M.Sc. Nanoelectronic Systems, Technische Universität Dresden \\
+    \small Barkhausen Institut, Dresden
+}
+\date{\small November 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Project Overview}
+
+The objective of this project is to design and optimize a
+low-noise amplifier (LNA) operating in the 6--8.4\,GHz
+frequency range using the IHP SG13G2 technology and
+open-source electronic design automation (EDA) tools.
+
+The project will initially focus on developing a conventional
+LNA design that satisfies the specified RF performance
+requirements. Subsequently, the use of Large Language
+Models (LLMs), such as Claude, will be explored to assist
+with the analysis and optimization of the circuit.
+
+The LLM will be used as a design assistant to propose
+circuit modifications, suggest parameter adjustments,
+and support selected aspects of the design workflow.
+The proposed modifications will be evaluated using
+circuit simulations and established verification tools.
+
+Additionally, selected parts of the design and simulation
+workflow may be automated to reduce repetitive manual
+tasks and improve the reproducibility of the optimization
+process. The LNA may additionally be evaluated
+in a receiver-level simulation using HermesPy.
+
+\section{Objectives}
+
+The main objectives of the project are:
+
+\begin{itemize}[leftmargin=*]
+    \item Design an LNA operating in the 6--8.4\,GHz
+    frequency range using the IHP SG13G2 PDK.
+
+    \item Evaluate the conventional circuit design through
+    schematic-level simulations and RF performance analysis.
+
+    \item Implement the baseline design and verify its
+    physical layout using DRC, LVS, and parasitic
+    extraction.
+
+    \item Explore the use of an LLM to assist in schematic
+    optimization and selected layout-related design
+    decisions.
+
+    \item Evaluate the improvements and limitations of
+    LLM-assisted optimization by comparing the resulting
+    designs with the conventional baseline.
+
+    \item Investigate the automation of selected design,
+    simulation, and result-analysis tasks.
+
+    \item Review the impact of the designed LNA on the system using HermesPy.
+\end{itemize}
+
+\section{Initial Design Specifications}
+
+The initial target specifications are listed below.
+These values may be refined based on the design
+requirements and feasibility within the selected technology.
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{0.85\textwidth}{>{\raggedright\arraybackslash}X
+                                >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Parameter} & \textbf{Target} \\
+\midrule
+Technology & IHP SG13G2 \\
+Operating frequency & 6--8.4\,GHz \\
+Forward gain ($S_{21}$) & $\geq 20$\,dB \\
+Noise figure (NF) & $< 3$\,dB \\
+Input return loss ($S_{11}$) & $< -10$\,dB \\
+Output return loss ($S_{22}$) & $< -10$\,dB \\
+Stability & Unconditionally stable \\
+\bottomrule
+\end{tabularx}
+\caption{Initial LNA design specifications.}
+\end{table}
+
+Additional parameters, such as power consumption,
+linearity, supply voltage, and stability margins, will
+be defined during the initial design phase.
+
+\section{Expected Deliverables}
+
+The expected outcomes of the project are:
+
+\begin{itemize}[leftmargin=*]
+    \item A conventional LNA schematic designed using
+    the IHP SG13G2 PDK.
+
+    \item A verified baseline layout with corresponding
+    DRC, LVS, and post-layout simulation results.
+
+    \item An LLM-assisted optimized LNA design, with
+    documented design iterations and simulation results.
+
+    \item A comparison between conventional and
+    LLM-assisted design approaches.
+
+    \item A basic automated workflow for selected
+    circuit design and simulation tasks.
+
+    \item A final technical report documenting the
+    methodology, results, and conclusions.
+\end{itemize}
+
+\section{Expected Outcome}
+
+The project is expected to demonstrate the feasibility
+of using LLMs as assistants in RF circuit design and
+optimization. By comparing conventional and
+LLM-assisted design approaches, the project will
+evaluate whether LLM-generated suggestions can
+contribute to measurable improvements in LNA
+performance and reduce repetitive design effort.
+
+The work will also identify the limitations and
+challenges associated with integrating LLMs into
+engineering workflows involving open-source EDA
+tools and technology-specific design constraints.
+
+\end{document}
