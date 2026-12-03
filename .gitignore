@@ -18,3 +18,8 @@ venv/
 # ---- PDK (installed separately, never commit) ----
 pdk/
 IHP-Open-PDK/
+
+
+# ---- Literature PDFs (copyright) ----
+docs/literature/pdfs/*
+!docs/literature/pdfs/.gitkeep

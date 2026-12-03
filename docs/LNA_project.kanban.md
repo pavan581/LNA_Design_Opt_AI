@@ -134,6 +134,16 @@
 
 ## 🔵 In Progress
 
+### Set up project folder structure
+
+  - tags: [phase0-setup]
+  - priority: medium
+  - workload: Easy
+  - steps:
+      - [x] Create design/, design/manual/, sim/, results/, docs/
+      - [x] Create .gitignore and VS Code workspace
+      - [x] Create project tracking board
+
 ### Freeze the full specification
 
   - tags: [phase0-setup, specs]
@@ -143,29 +153,13 @@
   - steps:
       - [x] Gain S21 >= 20 dB across 6.0-8.4 GHz (define flatness, e.g. +/-1 dB)
       - [x] NF < 3 dB across the band
-      - [x] Input match S11 < -10 dB
-      - [x] Output match S22 < -10 dB
+      - [ ] Input match S11 < -10 dB
+      - [ ] Output match S22 < -10 dB
       - [x] Unconditional stability K > 1 (or mu > 1) from DC to well above band
       - [ ] Linearity target (IIP3 and/or P1dB)
       - [ ] Power budget and supply voltage
       - [ ] Corners / temperature to verify against
       - [ ] Write specs to docs/specs.yaml
-
-### Select technology and toolchain
-
-  - tags: [phase0-setup, tools]
-  - priority: high
-  - workload: Normal
-  - steps:
-      - [ ] Decide IC (PDK) vs discrete/board-level (S-parameter device models)
-      - [ ] Evaluate IHP SG13G2 (SiGe HBT, high fT) vs SKY130 / GF180 for 6-8.4 GHz NF
-      - [x] Pick simulator: ngspice (and/or Xyce); schematic: xschem or Qucs-S
-      - [x] Install PDK + tools (consider IIC-OSIC-TOOLS container)
-      - [ ] Record exact tool and PDK versions in docs/
-    ```md
-    Recommendation: IHP SG13G2 (open-source 130 nm SiGe BiCMOS). Its HBTs make NF < 3 dB and 20 dB gain at ~8 GHz realistic.
-    SKY130 MOSFETs have limited fT for this band; meeting the spec there is much harder.
-    ```
 
 ### Literature review
 
@@ -179,16 +173,6 @@
       - [ ] Classical sizing optimizers (Bayesian opt, GA) as baselines
 
 ## 🟢 Done
-
-### Set up project folder structure
-
-  - tags: [phase0-setup]
-  - priority: medium
-  - workload: Easy
-  - steps:
-      - [x] Create design/, design/manual/, sim/, results/, docs/
-      - [x] Create .gitignore and VS Code workspace
-      - [x] Create project tracking board
 
 ### PDK Installation and Setup
 
@@ -218,7 +202,8 @@
 
   - tags: [phase4-report, docs]
   - priority: low
-  - workload: Normal
+  - workload: Hard
+  - defaultExpanded: false
   - steps:
       - [ ] Slide deck
       - [ ] Live or recorded demo of the LLM optimization loop

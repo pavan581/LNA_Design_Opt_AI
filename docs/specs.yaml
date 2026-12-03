@@ -60,18 +60,12 @@ targets:
     min: 1.0                                 # Unconditional stability factor
     units: ""
     over: {f_start: 0.1e9, f_stop: 30.0e9}   # check well outside the band
-    status: proposed
+    status: fixed
 
   iip3:
     min: -10.0
     units: dBm
     over: {f_center: 7.2e9, tone_spacing: 10.0e6}
-    status: proposed
-
-  p1db_input:
-    min: -20.0
-    units: dBm
-    over: {f_center: 7.2e9}
     status: proposed
 
   power_dc:
